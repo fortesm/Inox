@@ -144,14 +144,12 @@ LlvmModule LlvmIrEmitter::emitModule(const tir::Program& program, const types::T
     emitFunction(functionOutput, *program.entry, mainSignature, signatures, moduleContext, typeContext, stateGlobals,
                  usesStringCleanup);
 
-    for (const StateGlobal& state : stateGlobals) {
-        output << stateGlobalSymbol(state.name) << " = internal global " << state.llvmType
-               << " zeroinitializer\n";
-    }
-    if (!stateGlobals.empty()) {
-        output << '\n';
-    }
-
+    // A named struct type is defined before anything that holds a value of
+    // it. LLVM reads a global's initializer where the global stands, and a
+    // name not yet defined is an opaque struct there; since LLVM 21 a value
+    // of an opaque type is rejected ("invalid type for null constant", LLVM
+    // commit 6feb4a8). A reference from another type definition, or through
+    // a pointer, stays free: LLVM resolves those at the end of the module.
     for (const TypeRef structType : structTypes) {
         output << llvmStructName(structType) << " = type { ";
         for (std::size_t index = 0; index < structType->fields().size(); ++index) {
@@ -163,6 +161,14 @@ LlvmModule LlvmIrEmitter::emitModule(const tir::Program& program, const types::T
         output << " }\n";
     }
     if (!structTypes.empty()) {
+        output << '\n';
+    }
+
+    for (const StateGlobal& state : stateGlobals) {
+        output << stateGlobalSymbol(state.name) << " = internal global " << state.llvmType
+               << " zeroinitializer\n";
+    }
+    if (!stateGlobals.empty()) {
         output << '\n';
     }
 

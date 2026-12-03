@@ -160,8 +160,12 @@ lexical order with the `ensure`s it crosses.
 - **In:** the typed IR (`tir::Program`) and the program's type context.
   **Out:** the LLVM IR text of the program.
 - **Guarantees:** valid IR or a clear stop (E15): "valid Inox, not yet
-  lowered" is a reported gap, never a crash. An assignment evaluates R,
-  then its target once, then stores (CANON-5, r3.124); a place reached
+  lowered" is a reported gap, never a crash. The module defines every named
+  struct type before the globals that hold a value of it (LLVM reads a
+  global's initializer where the global stands, and since LLVM 21 a value of
+  a type not yet defined there is rejected; `tools/llvm_ir_conformance.py`
+  reads the IR of every program with a chosen LLVM assembler). An assignment
+  evaluates R, then its target once, then stores (CANON-5, r3.124); a place reached
   through a pointer whose object a later index or slice bound may free is
   checked against the object's generation before it is used (CANON-25,
   `FunctionEmitterPointers.cpp`, the place guards). A parameter that is

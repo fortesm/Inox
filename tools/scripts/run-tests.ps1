@@ -155,6 +155,47 @@ function Invoke-LlvmEmissionTest {
 }
 
 
+function Invoke-LlvmDeclarationOrderTest {
+    # The emitted module must contain every fragment, each after the one
+    # before it: a declaration LLVM reads in order (a named type before a
+    # value of it) is checked here, with no LLVM installed.
+    param(
+        [System.IO.FileInfo]$TestFile,
+        [string[]]$OrderedFragments
+    )
+
+    $relativePath = [System.IO.Path]::GetRelativePath($repoRoot, $TestFile.FullName)
+    $output = & $InoxExe "--emit-llvm" $TestFile.FullName 2>&1 | Out-String
+    $exitCode = $LASTEXITCODE
+    $misplaced = @()
+    $position = 0
+
+    foreach ($fragment in $OrderedFragments) {
+        $found = $output.IndexOf($fragment, $position)
+        if ($found -lt 0) {
+            $misplaced += $fragment
+        } else {
+            $position = $found + $fragment.Length
+        }
+    }
+
+    $ok = $exitCode -eq 0 -and $misplaced.Count -eq 0
+
+    if ($ok) {
+        $script:passed++
+        Write-Host "[PASS] $relativePath --emit-llvm (declaration order)"
+    } else {
+        $script:failed++
+        Write-Host "[FAIL] $relativePath --emit-llvm (declaration order)"
+        Write-Host "       expected exit code 0 and every LLVM fragment, in order"
+        Write-Host "       actual exit code: $exitCode"
+        if ($misplaced.Count -ne 0) {
+            Write-Host "       missing or out of order: $($misplaced -join ', ')"
+        }
+    }
+}
+
+
 function Invoke-ModeExitTest {
     param(
         [string]$Mode,
@@ -852,6 +893,10 @@ Invoke-LlvmEmissionTest `
 Invoke-LlvmEmissionTest `
     -TestFile (Get-Item -LiteralPath (Join-Path $repoRoot "tests\codegen\llvm-loop-conditional-owner-smoke.inox")) `
     -RequiredFragments @("store ptr null, ptr %p ; inox.entry-init", "eh.ensure1:", "call void @__inox_own_free(ptr %", "store ptr null, ptr %p")
+
+Invoke-LlvmDeclarationOrderTest `
+    -TestFile (Get-Item -LiteralPath (Join-Path $repoRoot "tests\codegen\llvm-state-global-type-order-smoke.inox")) `
+    -OrderedFragments @("%tgrade = type {", "%treport = type { %tgrade", "%`"tpair<string, int64>`" = type {", "@inox.state.report = internal global %treport", "@inox.state.grades = internal global [2 x %tgrade]", "@inox.state.named = internal global %`"tpair<string, int64>`"")
 
 Invoke-NativeOwnerCheckTest `
     -TestFile (Get-Item -LiteralPath (Join-Path $repoRoot "tests\native\owner-check.inox")) `

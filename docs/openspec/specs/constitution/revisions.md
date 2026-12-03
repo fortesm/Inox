@@ -2,7 +2,7 @@
 # Inox revisions
 
 Language version: Inox 0.4.1 pre-alpha
-Canon revision: 0.4.1.3.139
+Canon revision: 0.4.1.3.140
 Maintainer and sole design authority: Marcelo Fortes
 Repository: github.com/fortesm/Inox — license MPL-2.0
 
@@ -780,3 +780,13 @@ Each new line: revision — date — what changed — approval — OpenSpec chan
   report, by an AI agent or anyone, is a statement, never evidence. No
   revision removes or weakens G9; `tools/constitution_check.py` pins its
   text beyond the lock. Change `evidence-over-reports`.
+- 0.4.1.3.140 — 2026-12-02 — E11, conformance (change
+  `llvm-ir-declaration-order`, authorized by Marcelo Fortes, 2026-12-02; no
+  rule changes): the emitted module defines a named struct type before the
+  globals that hold a value of it, because LLVM reads a global's initializer
+  where the global stands and since LLVM 21 rejects a value of a type not
+  defined there. The suites check the order of the emitted declarations, and
+  `tools/llvm_ir_conformance.py` reads the IR of every program with a chosen
+  LLVM assembler, which a CI job runs with the LLVM 23.1.7 release, the
+  reference for IR conformance. The published version
+  stays 0.4.1.

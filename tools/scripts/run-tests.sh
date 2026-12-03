@@ -138,6 +138,45 @@ run_llvm_emission_test() {
 }
 
 
+run_llvm_declaration_order_test() {
+    # The emitted module must contain every fragment, each after the one
+    # before it: a declaration LLVM reads in order (a named type before a
+    # value of it) is checked here, with no LLVM installed.
+    local test_file="$1"
+    shift
+    local fragments=("$@")
+    local rel
+    rel="$(relative_path "$test_file")"
+
+    local output
+    output="$($inox_exe --emit-llvm "$test_file" 2>&1)"
+    local exit_code=$?
+    local rest="$output"
+    local misplaced=()
+
+    for fragment in "${fragments[@]}"; do
+        if contains_fragment "$rest" "$fragment"; then
+            rest="${rest#*"$fragment"}"
+        else
+            misplaced+=("$fragment")
+        fi
+    done
+
+    if [[ $exit_code -eq 0 && ${#misplaced[@]} -eq 0 ]]; then
+        record_pass "$rel --emit-llvm (declaration order)"
+    else
+        local details=("expected exit code 0 and every LLVM fragment, in order" "actual exit code: $exit_code")
+        if [[ ${#misplaced[@]} -ne 0 ]]; then
+            local joined
+            printf -v joined '%s, ' "${misplaced[@]}"
+            joined="${joined%, }"
+            details+=("missing or out of order: $joined")
+        fi
+        record_fail "$rel --emit-llvm (declaration order)" "${details[@]}"
+    fi
+}
+
+
 run_mode_exit_test() {
     local mode="$1"
     local test_file="$2"
@@ -643,6 +682,12 @@ run_llvm_emission_test "$repo_root/tests/codegen/llvm-owner-check-smoke.inox" \
     "define i64 @inox_peek(ptr %p)" "icmp eq ptr" "call i1 @llvm.expect.i1(i1" "call void @__inox_arith_fault(i32 17)"
 run_llvm_emission_test "$repo_root/tests/codegen/llvm-loop-conditional-owner-smoke.inox" \
     "store ptr null, ptr %p ; inox.entry-init" "eh.ensure1:" "call void @__inox_own_free(ptr %" "store ptr null, ptr %p"
+
+run_llvm_declaration_order_test "$repo_root/tests/codegen/llvm-state-global-type-order-smoke.inox" \
+    "%tgrade = type {" "%treport = type { %tgrade" "%\"tpair<string, int64>\" = type {" \
+    "@inox.state.report = internal global %treport" "@inox.state.grades = internal global [2 x %tgrade]" \
+    "@inox.state.named = internal global %\"tpair<string, int64>\""
+
 run_native_owner_check_test "$repo_root/tests/native/owner-check.inox" "$repo_root/tests/native/owner-check-host.cpp" \
     "Inox runtime error: use of an owner after Move or Free"
 

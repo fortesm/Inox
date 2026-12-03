@@ -12,6 +12,9 @@ share one version (constitution VERSIONING). Numbers such as `v3.57` or
 
 ## Unreleased
 
+### Fixed
+- Emission order of a module's declarations (canon 0.4.1.3.140, change `llvm-ir-declaration-order`): the named struct types are defined before the `State` globals that hold a value of one. LLVM reads a global's initializer where the global stands, and since LLVM 21 a value whose type is not defined there is rejected (`invalid type for null constant`), so 22 tests failed with clang 23.1.6 on Windows while the CI runners (clang 18 and 19.1.5) passed. The suites now check the order of the emitted declarations with no LLVM installed (`tests/codegen/llvm-state-global-type-order-smoke.inox`), and `tools/llvm_ir_conformance.py` reads the IR of every program with a chosen LLVM assembler, failing on a rejection, on a compiler or assembler that does not finish, and on fewer accepted programs than the gate requires (`--minimum-accepted`); a CI job runs it with the LLVM 23.1.7 release, the reference for IR conformance.
+
 ### Changed
 - Governance G9 "Evidence, not reports" (canon 0.4.1.3.139, decided by the maintainer on 2026-11-08, entrenched; change `evidence-over-reports`): a feature counts as done only on its implementation in `main`, its tests and their recorded results; a report, by an AI agent or anyone, is never evidence. `tools/constitution_check.py` pins the text of G9 so that no relock can change or remove it.
 - Canon revision numbering (VERSIONING, decided by the maintainer on 2026-11-08, change `canon-revision-numbering`): a revision is labelled by the compiler version and the documentation revision, `MAJOR.MINOR.RELEASE.3.N`; r3.137 is now 0.4.1.3.137 and `inox --version` prints `(canon 0.4.1.3.137)`. `tools/version_check.py` checks that the prefix is the version.
