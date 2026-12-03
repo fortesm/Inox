@@ -1,0 +1,40 @@
+== SPDX-License-Identifier: MPL-2.0
+== Copyright © 2026 Marcelo Fortes and Inox contributors. All rights reserved.
+==
+== This Source Code Form is subject to the terms of the Mozilla Public
+== License, v. 2.0. If a copy of the MPL was not distributed with this
+== file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+== Code generation defines every named struct type before the State globals
+== that hold a value of it: a plain struct, a struct with a struct field, an
+== array of structs and the instance of a generic struct. LLVM reads a
+== global's initializer where the global stands, so a name still undefined
+== there is an opaque struct, and since LLVM 21 a value of an opaque type is
+== rejected. The suites check the order of the emitted declarations, which no
+== version of LLVM has to be installed to see.
+Type
+    TGrade Struct
+        FScore Integer := 0
+    ;
+    TReport Struct
+        FTop TGrade
+        FCount Integer := 0
+    ;
+    TPair<K, V> Struct
+        FKey K
+        FValue V
+    ;
+
+State
+    Report TReport
+    Grades Array[1..2] TGrade := Fill(TGrade(FScore := 0))
+    Named TPair<String, Integer> := TPair(FKey := "none", FValue := 0)
+;
+
+Main :
+    Report.FTop.FScore := 10
+    Report.FCount := 1
+    Grades[2] := TGrade(FScore := 7)
+    Named := TPair(FKey := "one", FValue := 1)
+    PutLn(Report.FTop.FScore, " ", Report.FCount, " ", Grades[2].FScore, " ", Named.FKey, " ", Named.FValue)
+;

@@ -1,0 +1,642 @@
+{
+ "examples/edit.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "c5127c9d3bdb6de7172310c52788c27d2091a075a22bffd4e3a07095b30a3b46",
+    "0c60e93ef96f7eb9b356751f74babfed1d73fed02dd8fadc7ef3268deedda1a8"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/array-fill.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "4cc6e7ca7d826ea90a059cd76b93bd2369688a0a42ef0a54f7e35bb55af57926",
+    "59e1085e0b503111473e46cc10bd187b964b0db38632afe31660e8f556f4f614"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/assignment-target-invalidated-by-index.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "0d9124470b83eaa51764039f92c5f83e274466a1a5f3e714482c6bda17398d2b",
+    "c1fd32bef3c92a9b697f9645a027ad777ba01f12f4114ee62c104b84ed7e315b"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/assignment-target-link-invalidated-by-index.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "a01e07c0ef7363d83734c979501370a79fd14cad71be7b787abdac22895e23b0",
+    "7727b3a971cc71d1279e056d29b0b38923df0be33e42d7fae2ada3b284657c9c"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/assignment-target-nested-owner-invalidated.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "a83ca2401b0b64b43e94f43f4a5a3dee60765805d39498af1932327ad353f9fa",
+    "19cadd48552ff6b9c8e5729b4254c11cc1f26d1fa14e1e3e1c8b69484d95b202"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/assignment-target-option-link-invalidated.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "40eb7f00ff8c2b1df47a67270df666aec3937763356f9ec14106652fde2e4ebe",
+    "fa8ffa3ebe25b1f09516feb5561fdf62c1f53cb54f7cd5a71882118286991cca"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/assignment-target-owner-replaced.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "239c73bee9e5933d994c8f4be7e44425bf49683b9617d47220c5bd35c07c21fe",
+    "9ad61b35f8b2e624df45adc6d6a1b670c505bd6e1d4a977016435bed1a015d9d"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/assignment-value-borrowed-before-target.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "257810f666beb92cf6b00f87256cd8fdf4e7dff0859ebc59f82231ff272900fe",
+    "dce9c14afca60ac83e2878f56d0017e553d5d43f144ddd822e18d80c2bdb50c4"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/chain-and-with.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "6f25b4b32e3fcc7672a50ba68d47d955e67b96524947b1a0aea87e63de740615",
+    "889c1f34c676830f422867131d567e0a348151da85faef292187b1252db00f54"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/chars.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "4968d758b13937cb630022ca460cc7919d7a600e380cd32dc30dfe883b9e875a",
+    "fa195a8673090b29d97ef9d79188770ab866fba5b5ce68b28c8fb3091b61f900"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/compound-assignment-target-evaluated-once.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "c6501a25d2fd698d862aef103b2460d4cd7e989e148814669b4d523888c7b58e",
+    "c9ca66695fb7b9245cc7d10d6ef9fda298644108e88f625864da777b811cdc4a"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/compound-assignment-target-owner-replaced.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "67f7ac6a0515049c61338dea82d054ab952d6e0724f789a78d388bf15873adc4",
+    "5809bb1224119003a03e7b679d09b6d450ce1225de487cea0e00f02cac408cee"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/decimals.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "b423abb00549865f0ff4bf1b2b1dab900138c8d8103ae92d1edaa1298a8b9633",
+    "865edf10f0250885df170d179f81ebc2fe064c00013c4c7583936c2d26b1d0f3"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/discard.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "89df8205087b27e0528a001868d46252d083f8af71eae765c8cf78b8a5f34371",
+    "b81693a884125a24c47f3491d5137f4a08d33bc46a17c4018debe4d09a0c9e73"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/enums.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "184ae5980bd3b2e3293beee1ae9c8e81235c5329b25ef35bbfce3c6a41c9828f",
+    "25fb17bae52203999f78bf4abd1180fd0542c8de7497331b048158a335c32fac"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/fixed-width-integers.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "6674965024e5be986f343a6879e73e0fa6e901431aa63adb572392031024ab32",
+    "f4b1ba1fcc8f4eabb86ecc4747e6666af41d5a0430a9b9d4457d7b5afa1c9f9b"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/generics-structs.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "5848e4eff00158d176820b47964ad303591d322871b10e9a6541eb31fe52c0b2",
+    "78336443516665726a254fa78648555bfa84b4e9c2b36154f270f3ce5f110d71"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/pointers-more.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "c6894ff57ee80e0b389283fbec4e1ce3575b777bc09c8923941636175acb10ec",
+    "2c2fae8089816c7537c4850c852984a024da99f8435a1ad533919bf243bfd9c9"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/read-place-invalidated-by-index.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "18fece824dcdf69e426bac171e0365a1405ac53f5b737c31331feae05395c819",
+    "e180f5ef77cc859abf7f96bd53f68f6bb775c4e1c89ae00165548b82e0bba77f"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/read-slice-invalidated-by-bound.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "9a22604d3d847cc0bdec2301edd81ff82608ce62116f975afbcd3fc1fa3ea1b8",
+    "6f4ef0c77f7ebfa9d26830c1a8ad8adebecce4ba6167074ce69ba6f4cc29abbe"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/receiver-invalidated-by-argument.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "acea1c65ec8a06b84870bc2f23012468dc855c526277ec6175d130dc6bc45154",
+    "15b6c205d68b7568aa7d6fdc9918c740acf25e3851e11d3fff0907dda4346baf"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/receiver-invalidated-by-method.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "f0eef9dc058c34bf5aa3195c32b0e9d06d2d907db9a62fccfe0fd46b0f81a76b",
+    "a8d3acc962fa7fa3bc9c942c7c7660cdcb6a3d46842c97eae705773451d53a03"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/reference-argument-invalidated-by-argument.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "7adb80592576a6e64169e2e1fb702926fb2772a42a3f582b10b2d9919fe8b8a3",
+    "93c3af88a0fbb4084dd6e06617a3115493bc0cd485c3093aa6839c7a983adcfd"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/reference-parameter-invalidated-by-callee.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "e3c44e0cb0039f79d5362ea7b7640b13cc19930c2463f4b6f553755100761c30",
+    "ca4ae9b5075198ec58a76c1fca19282bb55eac878b68ea5ac7281f686b640425"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/reference-parameter-passed-on-invalidated.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "855627f47e8df93574c9d8664f6c9d738fc92fa508a15e3f158ef6893cb7f5d8",
+    "efe6a2067e1c449d6e61fe1de211c4b005455b41f56076b12ef3763edfe0e93a"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/reference-parameter-with-invalidated.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "93ab1d09ecc78b7a23885357da070f5d3747e31e2facb8b2472e30ca40deeaca",
+    "7623a5b3ad6af01cc4c769e7e40cf7c97b50f9c13a51896e393c0f01f26ede30"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/sets.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "ad2a420038986c6e2d7e3e77a176dd8737ef5893eab32cbc8c2697d90f68cbef",
+    "e8c0e25134047703f886eece0ab2713a75f38d88ad33e51077c6019c39a19380"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/state-aggregates.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "a6f3d4a0bf35decd545a14fbf056943376937b242a6f1338e1a803b0523dba97",
+    "bae80f2eb3bd9f545e97e98e87ee860d2eb73eedf01b6d87df4f9ed501afedfb"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/state-section-boundaries.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "d6515a42127033b9251f466bb1c046b9a51f93ac88d7ee07ecb687defec60dbb",
+    "df217acd4dab13d21ecba09f7791ead939b0dab76590f639937b70367ee9e77b"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/string-borrowed-read.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "fcc5e97108ed47c52cda13cbc1c21ca9b37db5a4a624785d3d7539f1e7c91457",
+    "aef171a2593039f6ef4b5433a5855d9c20aa637af8ea218022d4a14e15abd058"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/strings-concat.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "393b6907ea07b1c914877783013fbe89ff2054014785d87f3bdc4e78f7dbdbea",
+    "153e48691fefe80915513ef17073cfdb9173f2668495dd0872b66567c1b1813b"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/strings-getln.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "6b2b39d1339df3e53b025679041ee588e6bde1fd0756968ba090d18f929fdcd3",
+    "7feb8e7b6aa5ecae1eb004dd729b8bab00dcd42f7ceab43c46480757a6aea01a"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/strings-method-reuse.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "fa8b20a433a925c1d761b309872da3d1355b3bde2f1f2f0e7804a3ce8b2adce5",
+    "8eef9713fab50cfb418a14f613b15626b8fb0b152161705f3ec957dc9f575eb3"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/strings.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "8eabdf22927f5205d800386d0ee0510a094218d8ce4a2d947c6211f689335580",
+    "0a7e4c242138ecf44c1a481033b3bd5e5c3e92ee1c1070b7a9c68ac9f3660940"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/struct-required-fields.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "293a6daf9c112ab0b1235ddcd5d20e8f56b9cede30a9536cd7abfb6fee03098c",
+    "1156f8e7ce0f2a4daf5415ae65fdc42f4e716764a27fbbbb3e16843af1d5769c"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/uint64.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "298d75d38895655dad5642876e461119ce8b18e3d83cb58679f300535f652248",
+    "65fb6b6647ac3b9edafe92df3f6bc3f52c59053837b390b0711113f26e241f7c"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/runtime/with-places.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "a103bbe0a6846c1efbd0de04554c0ca579433ce21d6e4263e84c787cfb93749a",
+    "e1995817d102e095daeb92182de1faf74cde85402291aa7d1ca5c5975555688b"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/semantic/valid/state-named-construction-initializer.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "b8ebde1240e7c53f6d5bfb1ed6b4c42656012d10cf163680ef10ae946d27e252",
+    "bdb8b3c733b98cda3bcc6a5d2393a742a7c1d34659d2f3170168e954e95a7ac5"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/semantic/valid/state-struct-default.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "e966f35faca346046ccba48ed215a7b7c9f14eb9027031bb94aa8e178082a6d7",
+    "d7eb0eae97814a8d5acbbdaf3eb98b8642ed94037f34b879760743e22408390b"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ },
+ "tests/tir/places.inox": {
+  "--emit-llvm": {
+   "exit": [
+    0,
+    0
+   ],
+   "sha256": [
+    "5ffdd4690881e70dc7aed0e3ff90b89db3d6a5ed2eb9fffab694a9c77a5fd74e",
+    "aab80b1255725b8a8562c89068e9bcf8d5344e102a0541023bd4fb0973720bfc"
+   ],
+   "stderr": [
+    "",
+    ""
+   ]
+  }
+ }
+}

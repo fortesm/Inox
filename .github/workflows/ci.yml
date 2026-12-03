@@ -125,3 +125,55 @@ jobs:
         with:
           name: windows-test-output
           path: test-output.txt
+
+  llvm-ir-conformance:
+    # The IR Inox emits is read by the LLVM the maintainer builds with, which
+    # is newer than the two jobs above install: what the text may contain is
+    # the LLVM version's rule, and it changes (LLVM 21 stopped accepting a
+    # value whose named struct type is not yet defined where the value
+    # stands). Without this job such a change appears first on one machine.
+    name: LLVM IR accepted by LLVM 23.1.7
+    runs-on: ubuntu-24.04
+    env:
+      LLVM_RELEASE: 23.1.7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install the build toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang ninja-build
+      - name: Install LLVM $LLVM_RELEASE
+        # The release the LLVM project publishes, by its exact version. Only
+        # the assembler, the compiler driver and the shared libraries they
+        # need are unpacked: the whole release is several gigabytes.
+        run: |
+          set -euo pipefail
+          archive="LLVM-$LLVM_RELEASE-Linux-X64.tar.xz"
+          curl -fsSL --retry 3 -o "$archive" \
+            "https://github.com/llvm/llvm-project/releases/download/llvmorg-$LLVM_RELEASE/$archive"
+          mkdir -p "$HOME/llvm"
+          tar -xf "$archive" -C "$HOME/llvm" --strip-components=1 --wildcards \
+            "*/bin/llvm-as" "*/bin/clang" "*/bin/clang-2*" "*/lib/*.so*"
+          rm -f "$archive"
+      - name: The installed LLVM is $LLVM_RELEASE
+        run: |
+          set -euo pipefail
+          "$HOME/llvm/bin/llvm-as" --version
+          "$HOME/llvm/bin/clang" --version
+          "$HOME/llvm/bin/llvm-as" --version | grep -q "LLVM version $LLVM_RELEASE"
+          "$HOME/llvm/bin/clang" --version | grep -q "clang version $LLVM_RELEASE"
+      - name: Configure
+        run: cmake --preset linux-clang-debug
+      - name: Build
+        run: cmake --build --preset linux-clang-debug
+      - name: Conformance verifier self-tests (no model tokens)
+        run: python3 -m unittest discover -s tools/tests -p test_llvm_ir_conformance.py -q
+      - name: Emitted IR accepted by LLVM $LLVM_RELEASE
+        # --minimum-accepted is the coverage this repository's programs reach:
+        # a run that reads fewer of them fails instead of reporting a smaller
+        # number as success. Raise it when programs are added.
+        run: |
+          python3 tools/llvm_ir_conformance.py build/linux-clang-debug/inox \
+            --assembler "$HOME/llvm/bin/llvm-as" --minimum-accepted 469
