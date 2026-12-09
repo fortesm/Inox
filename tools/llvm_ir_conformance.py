@@ -21,7 +21,9 @@ Usage:  python3 tools/llvm_ir_conformance.py path/to/inox [--assembler llvm-as]
                 [--minimum-accepted N] [--timeout SECONDS]
 
 The assembler is `llvm-as` on PATH unless `--assembler` or INOX_LLVM_AS names
-another one (a full path, `llvm-as-23`).
+another one (a full path, `llvm-as-23`). The compiler and the assembler are
+resolved to executable files before they are run, and the assembler is held
+to the name of an LLVM assembler.
 
 A program the compiler does not lower emits no IR and is not this tool's
 subject: the suites check what such a program reports, and here it is counted
@@ -40,6 +42,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -51,6 +54,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ("tests", "examples", "stdlib")
 TIMEOUT_SECONDS = 60
+
+# The two programs this tool runs come from the command line or the
+# environment, so each is resolved to an executable file before it is run,
+# and the assembler is also held to the name of an LLVM assembler
+# (`llvm-as`, `llvm-as-23`, `llvm-as-23.1.7`, with `.exe` on Windows).
+ASSEMBLER_NAME = re.compile(r"llvm-as(-[0-9]+(\.[0-9]+)*)?(\.exe)?$")
 
 ACCEPTED = "accepted"
 REJECTED = "rejected"
@@ -69,6 +78,19 @@ class Outcome:
     @property
     def failed(self) -> bool:
         return self.state in (REJECTED, TIMED_OUT)
+
+
+def resolved_program(named: str, expected: re.Pattern[str] | None = None) -> tuple[str | None, str]:
+    """The path of the program to run, or None and what is wrong with it."""
+    found = shutil.which(named) or (named if Path(named).is_file() else None)
+    if found is None:
+        return None, named + " was not found"
+    path = Path(found).resolve()
+    if not path.is_file() or not os.access(path, os.X_OK):
+        return None, str(path) + " is not an executable file"
+    if expected is not None and not expected.fullmatch(path.name):
+        return None, str(path) + " is not named like an LLVM assembler"
+    return str(path), ""
 
 
 def programs() -> list[Path]:
@@ -158,15 +180,17 @@ def main(argv: list[str]) -> int:
                         help="how long the compiler and the assembler may take per program")
     arguments = parser.parse_args(argv)
 
-    assembler = shutil.which(arguments.assembler) or (
-        arguments.assembler if Path(arguments.assembler).is_file() else None)
+    assembler, complaint = resolved_program(arguments.assembler, ASSEMBLER_NAME)
     if assembler is None:
-        print("llvm_ir_conformance: " + arguments.assembler + " was not found", file=sys.stderr)
+        print("llvm_ir_conformance: " + complaint, file=sys.stderr)
         return 1
     version = subprocess.run([assembler, "--version"], capture_output=True, text=True)
     label = next((line.strip() for line in version.stdout.splitlines() if "version" in line), assembler)
 
-    compiler = str(Path(arguments.compiler).resolve())
+    compiler, complaint = resolved_program(arguments.compiler)
+    if compiler is None:
+        print("llvm_ir_conformance: " + complaint, file=sys.stderr)
+        return 1
     sources = programs()
     with tempfile.TemporaryDirectory() as workspace:
         directory = Path(workspace)

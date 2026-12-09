@@ -112,6 +112,25 @@ class ConformanceVerifierTest(unittest.TestCase):
         outcomes += [conformance.Outcome(self.program, conformance.WITHOUT_IR) for _ in range(10)]
         self.assertEqual(self.exit_status(outcomes, 2)[0], 1)
 
+    # The programs the tool runs are resolved and checked first.
+
+    def test_an_assembler_named_like_an_llvm_assembler_is_resolved(self):
+        for name in ("llvm-as", "llvm-as-23", "llvm-as-23.1.7"):
+            path = executable(self.directory, name, "exit 0\n")
+            resolved, complaint = conformance.resolved_program(path, conformance.ASSEMBLER_NAME)
+            self.assertEqual((resolved, complaint), (path, ""))
+
+    def test_an_assembler_with_another_name_is_refused(self):
+        resolved, complaint = conformance.resolved_program(self.accepting, conformance.ASSEMBLER_NAME)
+        self.assertIsNone(resolved)
+        self.assertIn("not named like an LLVM assembler", complaint)
+
+    def test_a_program_that_is_not_an_executable_file_is_refused(self):
+        plain = self.directory / "not-executable"
+        plain.write_text("", encoding="utf-8")
+        self.assertIn("not an executable file", conformance.resolved_program(str(plain))[1])
+        self.assertIn("was not found", conformance.resolved_program(str(self.directory / "absent"))[1])
+
     # What a rejection and an accepted module do.
 
     def test_a_rejected_module_is_a_failure_with_the_assembler_s_complaint(self):
