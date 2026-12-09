@@ -69,7 +69,6 @@ private:
     ast::ExpressionPtr parsePower();
     ast::ExpressionPtr parsePostfix();
     ast::ExpressionPtr parsePrimary();
-    void rejectOldForStep() const;
     ast::ExpressionPtr parseCaseChoice();
     bool atLineBreakInHeader() const;
     bool atCompoundAssignment() const;

@@ -36,9 +36,17 @@ caught.
 - **WHEN** a program builds sets with Include, Exclude and Union and tests them with in, =, <= and Difference
 - **THEN** each result is the mathematical one (tests/runtime/sets.inox)
 
-#### Scenario: A set function as a statement, and the old names
-- **WHEN** a program writes `Include(Seen, Club)` as a statement, `With(S, X)` or `Without(S, X)`
-- **THEN** the compiler rejects each, showing `Seen := Include(Seen, ...)` or the new name (tests/diagnostics/set-function-statement.inox, tests/diagnostics/set-with-renamed.inox, tests/diagnostics/set-without-renamed.inox)
+#### Scenario: A set function as a statement
+- **WHEN** a program writes `Include(Seen, Club)` as a statement
+- **THEN** the compiler rejects it, showing `Seen := Include(Seen, ...)` (tests/diagnostics/set-function-statement.inox)
+
+#### Scenario: Names the set functions do not have
+- **WHEN** a program calls `With(S, X)` in an expression
+- **THEN** it is rejected where an expression was expected, because `with` is a reserved word that starts a statement (tests/diagnostics/set-with-renamed.inox)
+- **WHEN** a program calls `Without(S, X)` and its module declares no routine of that name
+- **THEN** it is rejected as any undefined name is, `unknown symbol: Without` (tests/diagnostics/set-without-renamed.inox)
+- **WHEN** a module declares a routine named `Without` and calls it
+- **THEN** the call resolves to that routine, like any other call (tests/runtime/set-function-names-as-routines.inox)
 
 ### Requirement: Set literal in a Set-typed context
 `[A, B, C]` SHALL denote the set of those elements where a `Set<T>` is

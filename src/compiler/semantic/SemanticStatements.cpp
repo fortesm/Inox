@@ -506,26 +506,6 @@ void SemanticAnalyzer::analyzeStatement(const ast::Statement& statement)
     }
     case ast::AstNodeKind::ForInStatement: {
         const auto& forStatement = static_cast<const ast::ForInStatement&>(statement);
-        // ADR-0010: `for I in A..N(2)` was the old step form. Now `N(2)` is a
-        // call; when N is a value, say how the step is written.
-        if (forStatement.iterable().kind() == ast::AstNodeKind::BinaryExpression) {
-            const auto& range = static_cast<const ast::BinaryExpression&>(forStatement.iterable());
-            if (range.op() == ast::BinaryOperator::Range &&
-                range.right().kind() == ast::AstNodeKind::CallExpression) {
-                const auto& call = static_cast<const ast::CallExpression&>(range.right());
-                if (call.callee().kind() == ast::AstNodeKind::IdentifierExpression) {
-                    const auto& callee = static_cast<const ast::IdentifierExpression&>(call.callee());
-                    const Symbol* symbol = symbols_.currentScope().resolve(callee.name());
-                    if (symbol != nullptr && symbol->kind != SymbolKind::Function &&
-                        symbol->kind != SymbolKind::Builtin && symbol->kind != SymbolKind::Type) {
-                        throw SemanticError(
-                            "'" + callee.name() + "(...)' calls a value: the for-loop step "
-                            "is written 'step S' (ADR-0010), e.g. 'for I in A.." +
-                            callee.name() + " step S'");
-                    }
-                }
-            }
-        }
         const TypeRef rangeType = analyzeExpression(forStatement.iterable());
         // Change uint64: a range of UInt64 values gives a UInt64 iterator;
         // every other integer range gives an Integer one.

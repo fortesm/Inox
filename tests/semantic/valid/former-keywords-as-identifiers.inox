@@ -5,10 +5,21 @@
 == License, v. 2.0. If a copy of the MPL was not distributed with this
 == file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-== v3.20: `break` and `finally` are no longer keywords; they are ordinary
-== identifiers. `leave` exits a loop and `ensure` is the try cleanup clause.
+== CANON-2: a word that is not a reserved word or a predefined name is an
+== ordinary identifier, whatever other languages or earlier versions of Inox
+== made of it. `break` and `finally` are not keywords (v3.20): `leave` exits
+== a loop and `ensure` is the try cleanup clause. `Module`, `then` and
+== `otherwise` are names like any other: a routine, a variable, a field.
+
+Module Integer :
+    Return 42
+;
 
 Main :
+    Otherwise Integer := Module
+    Then Integer := Otherwise + 1
+    PutLn(Module, " ", Otherwise, " ", Then)
+
     Break Integer := 1
     Finally Integer := Break + 1
 

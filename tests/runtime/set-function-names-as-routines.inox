@@ -1,0 +1,30 @@
+== SPDX-License-Identifier: MPL-2.0
+== Copyright © 2026 Marcelo Fortes and Inox contributors. All rights reserved.
+==
+== This Source Code Form is subject to the terms of the Mozilla Public
+== License, v. 2.0. If a copy of the MPL was not distributed with this
+== file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+== CANON-2 with CANON-13: the set functions are Include and Exclude
+== (r3.81), and `With` and `Without` are not names the language keeps, so a
+== module declares routines of its own under them and a call resolves to
+== those routines like any other call. (`With` is a reserved word, so a
+== routine's name is `Withdraw`; `Without` is not reserved.)
+Type
+    TSuit (Club, Diamond, Heart, Spade)
+
+Without(S Set<TSuit>, X TSuit) Set<TSuit> :
+    Return Exclude(S, X)
+;
+
+Withdraw(S Set<TSuit>, X TSuit) Set<TSuit> :
+    Return Exclude(S, X)
+;
+
+Main :
+    S Set<TSuit> := [Club, Heart, Spade]
+    T := Without(S, Club)
+    PutLn(Heart in T, " ", Club in T)
+    U := Withdraw(T, Heart)
+    PutLn(Spade in U, " ", Heart in U)
+;

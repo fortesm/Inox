@@ -235,11 +235,11 @@ for_stmt          ::= "for" identifier "in" for_range for_step? NEWLINE loop_con
 for_range         ::= bitor_expr ".." bitor_expr
                       (* the range is required, with or without a step *)
 for_step          ::= "step" expression
-                      (* ADR-0010: "for I in 1..N + 1 step 2"; the old "(S)" step
-                         is rejected with a migration message; "step" requires a
-                         range. Iterator: implicit, read-only, loop-scoped, no
-                         shadowing; bounds and step are evaluated once
-                         (DECISION P-B) *)
+                      (* ADR-0010: "for I in 1..N + 1 step 2"; the step is this
+                         clause only, so "1..10 (2)" is a call of a number and
+                         rejected as one; "step" requires a range. Iterator:
+                         implicit, read-only, loop-scoped, no shadowing; bounds
+                         and step are evaluated once (DECISION P-B) *)
 leave_stmt        ::= "leave"
                       (* predefined names, as Break and Continue in Pascal (r3.76) *)
 continue_stmt     ::= "continue"

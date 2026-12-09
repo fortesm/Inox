@@ -12,6 +12,9 @@ share one version (constitution VERSIONING). Numbers such as `v3.57` or
 
 ## Unreleased
 
+### Changed
+- The parser recognizes the productions of the grammar (canon 0.4.1.3.141, CANON-2, E11, change `grammar-only-recognition`): the special recognizers of constructions Inox does not define are gone — `then` after an `if` or `elif` condition, `if C then A else B` in a value, the set functions under their former names `With` and `Without`, the step form `for I in A..B (S)` (`rejectOldForStep`), `otherwise` as a `case` arm, `:` and `Do` in an exception handler, and a `Module Name` header. Each is still rejected, by the mechanism that already covered it, and a word the language does not reserve is an ordinary identifier, so a routine named `Module` compiles (CANON-2, `tests/semantic/valid/former-keywords-as-identifiers.inox`). The `Name : Type` form of a State or Const declaration is rejected where the type was expected. Two valid programs the recognizers used to reject now compile: a routine named `Module` (`tests/semantic/valid/former-keywords-as-identifiers.inox`) and a `case` arm naming a Const called `Otherwise` (`tests/runtime/case-arm-named-constant.inox`); a routine named `Without` resolves as any other (`tests/runtime/set-function-names-as-routines.inox`). `tools/grammar_consistency.py`: `then` is the contextual word of `pos then`, and `do` is reserved by CANON-2.
+
 ### Fixed
 - An owner parameter's slot no longer gets an empty store before the argument's: under AddressSanitizer (`tools/owner_safety_check.py`) the argument's store could be hoisted above it, and a routine with instrumented locals saw its owner as given away (trap 17). Found by the new test `pointers-link-to-owner-parameter`; it failed on main 82477ab.
 

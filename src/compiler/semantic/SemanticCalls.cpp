@@ -112,11 +112,6 @@ TypeRef SemanticAnalyzer::analyzeCallExpression(const ast::CallExpression& call)
             recordBuiltinCall(call);
             return analyzeSetFunction(call);
         }
-        if (equalsIgnoreCase(callee.name(), "Without") && call.arguments().size() == 2 &&
-            !userRoutineNamed(callee.name())) {
-            throw SemanticError("the set function Without(S, X) is now Exclude(S, X), and With(S, X) is "
-                                "Include(S, X) (r3.81)");
-        }
         // r3.81: an array is filled where it is declared, `Fill(Value)`.
         if (isFillCall(call)) {
             recordBuiltinCall(call);
