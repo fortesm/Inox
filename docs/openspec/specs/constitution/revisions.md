@@ -2,7 +2,7 @@
 # Inox revisions
 
 Language version: Inox 0.4.1 pre-alpha
-Canon revision: 0.4.1.3.140
+Canon revision: 0.4.1.3.141
 Maintainer and sole design authority: Marcelo Fortes
 Repository: github.com/fortesm/Inox — license MPL-2.0
 
@@ -791,3 +791,16 @@ Each new line: revision — date — what changed — approval — OpenSpec chan
   the language still admits only `Option<Own<T>>`. Links to parameters
   that are not owners wait for the maintainer's decision. Part of the 0.5
   work; the published version stays 0.4.1. Change `safe-pointers-followups`.
+- 0.4.1.3.141 — 2026-12-09 — CANON-2, E11, conformance (change
+  `grammar-only-recognition`, authorized by Marcelo Fortes, 2026-12-09; no
+  rule changes): the parser recognizes the productions of the grammar and
+  no longer recognizes constructions the language does not define in order
+  to answer them with a message of their own (`then` after a condition,
+  `if` in a value, the former set functions `With` and `Without`, the
+  former step form of `for`, `otherwise` as a `case` arm, `:` and `Do` in
+  an exception handler, a `Module Name` header, the `Name : Type` form of a
+  State or Const declaration). Each is still rejected by the ordinary
+  mechanisms, and a word the language does not reserve is an ordinary
+  identifier: a routine named `Module` and a `case` arm naming a Const
+  called `Otherwise` compile, which 0.4.1.3.140 rejected. The published
+  version stays 0.4.1.

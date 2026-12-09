@@ -16,8 +16,10 @@ drift that has happened before:
   keywords    every word terminal is a lexer keyword (or a listed contextual
               word), every lexer keyword appears in the grammar (or is a listed
               reserved-only word), and the kKeywords array size is right
-  forbidden   terminals Inox does not have (`end`, `break`, `finally`, `then`,
-              `of`, `when`, `=>`, `var`) and empty parentheses never appear
+  forbidden   terminals Inox does not have (`end`, `break`, `finally`, `of`,
+              `when`, `=>`, `var`, `elsif`, `otherwise`, `module`) and empty
+              parentheses never appear; `then` never appears in a control
+              structure, where other languages put it
   canon20     the `(* level N, assoc *)` annotations follow the CANON-20 table
               of the constitution: same levels, same associativity,
               weakest first
@@ -47,16 +49,16 @@ CONTEXTUAL_WORDS = {"self", "range", "array", "override",
                     # modules (r3.99): `Export Use`, `Use M as A`
                     "export", "as"}
 
-# Reserved by the lexer but not part of any production (reserved for the
-# future or kept reserved to reject old syntax with a diagnostic).
+# Reserved by the lexer (CANON-2) but not part of any production: a word the
+# language keeps for itself, so no program declares it.
 RESERVED_ONLY = {"do"}
 
 FORBIDDEN_TERMINALS = {"end", "break", "finally", "of", "when", "=>", "var", "elsif", "otherwise",
                        "module"}
 
 # Terminals allowed in the grammar but never in the named productions: `then`
-# belongs to the conditional expression only (ADR-0013); control structures
-# never use it.
+# belongs to the `pos then` clause of a contract (CANON-24); a control
+# structure never uses it, unlike in other languages.
 FORBIDDEN_IN = {
     "then": {"if_stmt", "elif_clause", "else_clause", "unless_stmt", "while_stmt",
              "for_stmt", "case_stmt", "case_arm"},

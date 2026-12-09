@@ -47,10 +47,6 @@ constexpr const char* kAssignmentInExpressionMessage =
     "':=' is a statement, not an expression (CANON-5): an assignment cannot "
     "appear inside an expression, a condition or an initializer";
 
-constexpr const char* kOldForStepMessage =
-    "the for-loop step is written 'step S' (ADR-0010): write "
-    "'for I in A..B step S' instead of 'for I in A..B (S)'";
-
 // Sets a parser flag for the lifetime of a scope and restores it afterwards,
 // also when a ParseError propagates.
 class FlagScope {
@@ -950,12 +946,6 @@ ast::ExpressionPtr Parser::parsePrimary()
     if (check(TokenKind::Underscore)) {
         errorAtCurrent(kDiscardOnlyMessage);
     }
-    // CANON-12 (r3.76): the conditional expression is `IIf(C, A, B)`; only
-    // the chosen branch is evaluated. `if C then A else B` is gone.
-    if (checkKeyword("if")) {
-        errorAtCurrent("the conditional expression is IIf(Condition, A, B) (r3.76); "
-                       "'if' starts a statement");
-    }
     if (checkKeyword("iif") && current_ + 1 < tokens_.size() &&
         tokens_[current_ + 1].kind == TokenKind::LeftParen) {
         advance();
@@ -1002,14 +992,6 @@ ast::ExpressionPtr Parser::parsePrimary()
         return leafIdentifier();
     }
 
-    // r3.81: the set function `With(S, X)` became `Include(S, X)`; `with`
-    // only starts a statement.
-    if (checkKeyword("with") && current_ + 1 < tokens_.size() &&
-        tokens_[current_ + 1].kind == TokenKind::LeftParen) {
-        errorAtCurrent("the set function With(S, X) is now Include(S, X), and Without(S, X) is Exclude(S, X) "
-                       "(r3.81); 'with' starts a statement");
-    }
-
     if (match(TokenKind::LeftParen)) {
         auto expression = parseValue();
         consume(TokenKind::RightParen, "expected ')' after expression");
@@ -1045,70 +1027,6 @@ ast::ExpressionPtr Parser::parsePrimary()
     }
 
     errorAtCurrent("expected expression");
-}
-
-// ADR-0010: the old step form `for I in A..B (S)` / `A..B(S)` is gone. It is
-// recognized here, before the header is parsed, so the programmer gets a
-// migration message instead of "not a function". The form is a parenthesized
-// group that ends the header line, follows `..` at depth 0, and follows a
-// literal or `)`, which cannot be called. After an identifier (`1..F(2)`,
-// `1..F (2)`) it is a call and is left to the analyzer.
-void Parser::rejectOldForStep() const
-{
-    const std::size_t line = tokens_[current_].location.line;
-    std::size_t end = current_;
-    while (end < tokens_.size() && tokens_[end].kind != TokenKind::EndOfFile &&
-           tokens_[end].location.line == line) {
-        ++end;
-    }
-    if (end == current_ || tokens_[end - 1].kind != TokenKind::RightParen) {
-        return;
-    }
-    // Find the `(` matching the final `)`.
-    std::size_t depth = 0;
-    std::size_t open = end - 1;
-    for (std::size_t i = end; i-- > current_;) {
-        if (tokens_[i].kind == TokenKind::RightParen) {
-            ++depth;
-        } else if (tokens_[i].kind == TokenKind::LeftParen && --depth == 0) {
-            open = i;
-            break;
-        }
-    }
-    if (open == current_ || tokens_[open].kind != TokenKind::LeftParen) {
-        return;
-    }
-    bool rangeBefore = false;
-    std::size_t level = 0;
-    for (std::size_t i = current_; i < open; ++i) {
-        if (tokens_[i].kind == TokenKind::LeftParen) {
-            ++level;
-        } else if (tokens_[i].kind == TokenKind::RightParen && level > 0) {
-            --level;
-        } else if (tokens_[i].kind == TokenKind::DotDot && level == 0) {
-            rangeBefore = true;
-        }
-    }
-    if (!rangeBefore) {
-        return;
-    }
-    // The group is a step only when it follows a complete operand: a literal,
-    // an identifier or a `)`. After an operator or `..` it is a parenthesized
-    // bound, e.g. `A..(B - 1)`.
-    const lexer::Token& before = tokens_[open - 1];
-    const bool literal = before.kind == TokenKind::IntegerLiteral ||
-                         before.kind == TokenKind::FloatLiteral;
-    const bool operandEnd = literal || before.kind == TokenKind::Identifier ||
-                            before.kind == TokenKind::RightParen;
-    if (!operandEnd) {
-        return;
-    }
-    // After an identifier the group is a call, with or without a space before
-    // it (`Twice(N)` and `Twice (N)` mean the same); the analyzer explains the
-    // step syntax when the identifier names a value.
-    if (before.kind != TokenKind::Identifier) {
-        throw ParseError(kOldForStepMessage, tokens_[open].location);
-    }
 }
 
 std::vector<ast::ExpressionPtr> Parser::parseArgumentList()
@@ -1291,19 +1209,12 @@ ast::StatementPtr Parser::parseTypedLocalStatement()
 ast::StatementPtr Parser::parseIfStatement()
 {
     auto condition = parseValue();
-    if (check(TokenKind::Identifier) && peek().normalized == "then") {
-        errorAtCurrent("the if statement has no 'then' (CANON-4); for a value, write "
-                       "IIf(Condition, A, B) (CANON-12)");
-    }
     requireHeaderLineBreak();
     auto thenBody = parseDelimitedBody({"elif", "else"});
 
     std::vector<ast::ElseIfClause> elseIfClauses;
     while (matchKeyword("elif")) {
         auto elseIfCondition = parseValue();
-        if (check(TokenKind::Identifier) && peek().normalized == "then") {
-            errorAtCurrent("the if statement has no 'then' (CANON-4)");
-        }
         requireHeaderLineBreak();
         elseIfClauses.push_back(ast::ElseIfClause{
             std::move(elseIfCondition),
@@ -1382,7 +1293,6 @@ ast::StatementPtr Parser::parseForInStatement()
 
     // ADR-0010: `for I in A..B step S`. The bounds are full range-level
     // expressions (CANON-20 level 10); `step` is a reserved word of the header.
-    rejectOldForStep();
     const lexer::SourceLocation iterableLocation = peek().location;
     auto iterable = parseRange();
     const bool isRange =
@@ -1466,11 +1376,6 @@ ast::StatementPtr Parser::parseCaseStatement()
     bool hasElse = false;
 
     while (!isAtEnd() && !check(TokenKind::Semicolon)) {
-        if (check(TokenKind::Identifier) && peek().normalized == "otherwise" &&
-            current_ + 1 < tokens_.size() && tokens_[current_ + 1].kind != TokenKind::Pipe &&
-            tokens_[current_ + 1].kind != TokenKind::DotDot) {
-            errorAtCurrent("the last arm of a case is 'else', not 'otherwise' (r3.74)");
-        }
         if (checkKeyword("else")) {
             if (hasElse) {
                 errorAtCurrent("a case has at most one 'else' (ADR-0011)");
@@ -1597,19 +1502,11 @@ ast::ExceptionHandler Parser::parseExceptionHandler()
     const lexer::Token& first = consumeIdentifierLike(
         "expected exception type or handler name after 'On'");
 
-    if (check(TokenKind::Colon)) {
-        errorAtCurrent("exception handlers no longer use ':'; write 'On Name ExceptionType'");
-    }
-
     if (checkIdentifierLike() && peek().location.line == first.location.line) {
         bindingName = first.lexeme;
         typeName = consumeIdentifierLike("expected exception type after handler binding").lexeme;
     } else {
         typeName = first.lexeme;
-    }
-
-    if (checkKeyword("do")) {
-        errorAtCurrent("exception handlers do not use 'Do'; start the handler body on the next line");
     }
 
     requireHeaderLineBreak();
@@ -1776,14 +1673,6 @@ ast::AstNodePtr Parser::parseModuleItem()
 
     if (matchKeyword("state")) {
         return parseSectionDeclaration(ast::SectionKind::State);
-    }
-
-    // CANON-3 (r3.76): a file is a module named after the file.
-    if (check(TokenKind::Identifier) && peek().normalized == "module" && current_ + 1 < tokens_.size() &&
-        tokens_[current_ + 1].location.line == peek().location.line &&
-        tokens_[current_ + 1].kind == TokenKind::Identifier) {
-        errorAtCurrent("Inox has no 'Module' header: a file is a module named after the file (r3.76); "
-                       "remove this line");
     }
 
     if (checkIdentifierLike()) {
@@ -2132,8 +2021,9 @@ std::string Parser::parseStructFieldDefault(const std::string& fieldName)
 }
 
 // One Const or State declaration (CANON-5): `Name := Expr`,
-// `Name Type := Expr` or `Name Type` (State only: type defaults). The old
-// `Name : Type` form is rejected: ':' only declares a routine (CANON-4).
+// `Name Type := Expr` or `Name Type` (State only: type defaults). `:` only
+// declares a routine (CANON-4), so it has no place here and the type is
+// expected where it stands.
 ast::VariableDeclaration Parser::parseSectionVariable(ast::SectionKind sectionKind)
 {
     const bool isConst = sectionKind == ast::SectionKind::Const;
@@ -2152,12 +2042,6 @@ ast::VariableDeclaration Parser::parseSectionVariable(ast::SectionKind sectionKi
                                : "grouped declarations in State are not supported yet; declare one name per line");
     }
 
-    if (check(TokenKind::Colon)) {
-        errorAtCurrent("':' only declares a routine (CANON-4): write '" +
-                       (isConst ? "Const " + declaration.name + " := Value"
-                                : declaration.name + " Type := Value") +
-                       "', without ':'");
-    }
     // r3.99: `Const Name Public := Value`; State is never public, its
     // module's routines are the only way to it.
     if (checkKeyword("public") && peek().location.line == name.location.line) {

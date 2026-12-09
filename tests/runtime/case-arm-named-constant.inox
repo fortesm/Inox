@@ -1,0 +1,36 @@
+== SPDX-License-Identifier: MPL-2.0
+== Copyright © 2026 Marcelo Fortes and Inox contributors. All rights reserved.
+==
+== This Source Code Form is subject to the terms of the Mozilla Public
+== License, v. 2.0. If a copy of the MPL was not distributed with this
+== file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+== CANON-2 with ADR-0011: an arm of a case names its value with any
+== expression the arm allows, and the name may be a word other languages
+== keep for themselves. `Otherwise` is a Const here, and the arm that
+== carries it is the one that runs; the last arm is `else`, as always.
+Const Otherwise := 3
+Const Then := 7
+
+Pick(N Integer) String :
+    case N
+        1 Return "one"
+        Otherwise Return "the value of Otherwise"
+        Then | 8 Return "the value of Then"
+        else
+            Return "none of them"
+    ;
+;
+
+Main :
+    for I in 1..4
+        PutLn(I, " ", Pick(I))
+    ;
+    PutLn(8, " ", Pick(8))
+    Otherwise2 Integer := Otherwise
+    case Otherwise2
+        Otherwise PutLn("the selector equals Otherwise")
+        else
+            PutLn("not reached")
+    ;
+;

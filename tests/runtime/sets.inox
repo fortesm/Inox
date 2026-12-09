@@ -9,9 +9,9 @@
 == at most 256 values, a value type, empty by default. `in` tests
 == membership (a value outside a Range base is in no set), = and # compare,
 == <= and >= test subset and superset; Union, Intersection, Difference,
-== SymmetricDifference, With and Without return new sets (Q6); [A, B] is a
-== literal where a Set is expected. Sets in fields, State, array elements,
-== parameters and results; a Set of 200 values (an i200).
+== SymmetricDifference, Include and Exclude return new sets (Q6, r3.81); a
+== literal [A, B] stands where a Set is expected. Sets in fields, State,
+== array elements, parameters and results; a Set of 200 values (an i200).
 Type
     TSuit (Club, Diamond, Heart, Spade)
     TPercent Range 0..100

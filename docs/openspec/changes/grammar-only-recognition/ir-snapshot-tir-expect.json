@@ -1,0 +1,210 @@
+{
+ "tests/diagnostics/case-otherwise-removed.inox": {
+  "--dump-tir": {
+   "exit": [
+    1,
+    1
+   ],
+   "sha256": [
+    "ce22b127b83d3181abdb80e4313d198d79e8a0ae7eebedba9391d9c58b43419b",
+    "f504e0cdd733b44469133dad1d056e87b5fc6de1f5795b54225c152477ac742a"
+   ],
+   "stderr": [
+    "case-otherwise-removed.inox:13:9: parse error: the last arm of a case is 'else', not 'otherwise' (r3.74)\n",
+    "case-otherwise-removed.inox:12:11: semantic error: unknown symbol: otherwise\n"
+   ]
+  }
+ },
+ "tests/diagnostics/conditional-if-then-removed.inox": {
+  "--dump-tir": {
+   "exit": [
+    1,
+    1
+   ],
+   "sha256": [
+    "e60f615b5f8e61090542d571a753da311ce58bc8a0c0b8d89496e00b14204c2b",
+    "fbdc893fe6849a73c934d822648344be62dd71be79b790629f86539dcb070486"
+   ],
+   "stderr": [
+    "conditional-if-then-removed.inox:11:10: parse error: the conditional expression is IIf(Condition, A, B) (r3.76); 'if' starts a statement\n",
+    "conditional-if-then-removed.inox:11:10: parse error: expected expression\n"
+   ]
+  }
+ },
+ "tests/diagnostics/const-legacy-colon.inox": {
+  "--dump-tir": {
+   "exit": [
+    1,
+    1
+   ],
+   "sha256": [
+    "72c1fff30be3f5a1475107c711bebaecffb1c722caab51728b0b08cea632e77a",
+    "47afbc8e46c156d09c1c35e41dd165e260cb9cb1773570e9fc531104b8bb352d"
+   ],
+   "stderr": [
+    "const-legacy-colon.inox:10:13: parse error: ':' only declares a routine (CANON-4): write 'Const Limit := Value', without ':'\n",
+    "const-legacy-colon.inox:10:13: parse error: expected a type or ':=' after the name\n"
+   ]
+  }
+ },
+ "tests/diagnostics/for-old-step-glued-literal.inox": {
+  "--dump-tir": {
+   "exit": [
+    1,
+    1
+   ],
+   "sha256": [
+    "6170d8ff58440e31d40b1105ea5bceea5069801b2fd33481ae1beee9ceb05d7e",
+    "ae9d5d046577b2cdb5d427e6133695fce860c545de344be86efbf727ba03a52f"
+   ],
+   "stderr": [
+    "for-old-step-glued-literal.inox:10:19: parse error: the for-loop step is written 'step S' (ADR-0010): write 'for I in A..B step S' instead of 'for I in A..B (S)'\n",
+    "for-old-step-glued-literal.inox:10:5: semantic error: 10(...) is not a multiplication: a number is not called; write 10 * (...)\n"
+   ]
+  }
+ },
+ "tests/diagnostics/for-old-step-glued-value.inox": {
+  "--dump-tir": {
+   "exit": [
+    1,
+    1
+   ],
+   "sha256": [
+    "f44ab462fd84bf64c14f67684c51dd36561ad56699330408c0e5a5d217795149",
+    "0dead74800ddcb5b1811029596e11762d472c0b043760878ed8224292062c126"
+   ],
+   "stderr": [
+    "for-old-step-glued-value.inox:12:5: semantic error: 'N(...)' calls a value: the for-loop step is written 'step S' (ADR-0010), e.g. 'for I in A..N step S'\n",
+    "for-old-step-glued-value.inox:12:5: semantic error: 'N' is a value, not a function; it cannot be called; to multiply, write N * (...)\n"
+   ]
+  }
+ },
+ "tests/diagnostics/for-old-step-spaced.inox": {
+  "--dump-tir": {
+   "exit": [
+    1,
+    1
+   ],
+   "sha256": [
+    "c6c3872439c60583cccf802ec9909154cc10fc49a7339f5111da097335cacb8e",
+    "f2e29bc8e54f555f9a8fad2054fb23487138bd04f8459211f595879fb58fff9e"
+   ],
+   "stderr": [
+    "for-old-step-spaced.inox:11:20: parse error: the for-loop step is written 'step S' (ADR-0010): write 'for I in A..B step S' instead of 'for I in A..B (S)'\n",
+    "for-old-step-spaced.inox:11:5: semantic error: 10(...) is not a multiplication: a number is not called; write 10 * (...)\n"
+   ]
+  }
+ },
+ "tests/diagnostics/if-statement-then.inox": {
+  "--dump-tir": {
+   "exit": [
+    1,
+    1
+   ],
+   "sha256": [
+    "40191ec1b7606f8aa54d52a7f503d13e074ba2138d0421de21275c68b67758e4",
+    "3a3988e178d3d0b103b720834d073347ce91560669bf04a5986cc2752b03183b"
+   ],
+   "stderr": [
+    "if-statement-then.inox:10:13: parse error: the if statement has no 'then' (CANON-4); for a value, write IIf(Condition, A, B) (CANON-12)\n",
+    "if-statement-then.inox:10:13: parse error: expected line break after conditional header\n"
+   ]
+  }
+ },
+ "tests/diagnostics/module-header-removed.inox": {
+  "--dump-tir": {
+   "exit": [
+    1,
+    1
+   ],
+   "sha256": [
+    "63bfa10cabfd20e9773342f7b6671017c3e693a59700b32407dbf1528c1e1470",
+    "df1a4bba8b438fefaaaf9ce281dc3be82184443b5fd2ee876724098a495b2b3a"
+   ],
+   "stderr": [
+    "module-header-removed.inox:10:1: parse error: Inox has no 'Module' header: a file is a module named after the file (r3.76); remove this line\n",
+    "module-header-removed.inox:12:1: parse error: invalid return type in function: Module\n"
+   ]
+  }
+ },
+ "tests/diagnostics/set-with-renamed.inox": {
+  "--dump-tir": {
+   "exit": [
+    1,
+    1
+   ],
+   "sha256": [
+    "e3624cc9865f5e167135e4c5fb0794bc0b2afeb9696df43272f028aa2154935e",
+    "c5cc270613eca8bdf1ee9dbc0faf3111aac0cb77fbbf52e0985fc63355910912"
+   ],
+   "stderr": [
+    "set-with-renamed.inox:14:13: parse error: the set function With(S, X) is now Include(S, X), and Without(S, X) is Exclude(S, X) (r3.81); 'with' starts a statement\n",
+    "set-with-renamed.inox:14:13: parse error: expected expression\n"
+   ]
+  }
+ },
+ "tests/diagnostics/set-without-renamed.inox": {
+  "--dump-tir": {
+   "exit": [
+    1,
+    1
+   ],
+   "sha256": [
+    "c0e6c734893ba64cbb40a63579b7142b08b1e2ffdfa95d32fc3acffe8de52106",
+    "7af46b226aaf90d57d188d574f2f0d72ebe2ad6bce27d7b486c602a5f9df55a3"
+   ],
+   "stderr": [
+    "set-without-renamed.inox:14:5: semantic error: the set function Without(S, X) is now Exclude(S, X), and With(S, X) is Include(S, X) (r3.81)\n",
+    "set-without-renamed.inox:14:5: semantic error: unknown symbol: Without\n"
+   ]
+  }
+ },
+ "tests/diagnostics/state-legacy-colon.inox": {
+  "--dump-tir": {
+   "exit": [
+    1,
+    1
+   ],
+   "sha256": [
+    "c3541f1e5b690ae7d4ce17ba82784d43937f2be480d90057fdbd6a67f3744454",
+    "08e2b80ad89240f4f7443f287c87f822d361d534bdd1a82d15160f33aa8c4266"
+   ],
+   "stderr": [
+    "state-legacy-colon.inox:11:13: parse error: ':' only declares a routine (CANON-4): write 'Counter Type := Value', without ':'\n",
+    "state-legacy-colon.inox:11:13: parse error: expected a type or ':=' after the name\n"
+   ]
+  }
+ },
+ "tests/parser/invalid/on-binding-colon.inox": {
+  "--dump-tir": {
+   "exit": [
+    1,
+    1
+   ],
+   "sha256": [
+    "fc163fa771c7def8b3efcfcc1dba87bd5f7dc4eb1bd1f491f121bbcccbf3e9d1",
+    "1c1a944ddefd6d9053b8b67315ce84136b256c0e5b7fb5715a88df67ab70f5e9"
+   ],
+   "stderr": [
+    "on-binding-colon.inox:5:13: parse error: exception handlers no longer use ':'; write 'On Name ExceptionType'\n",
+    "on-binding-colon.inox:5:13: parse error: expected line break after conditional header\n"
+   ]
+  }
+ },
+ "tests/parser/invalid/on-legacy-do.inox": {
+  "--dump-tir": {
+   "exit": [
+    1,
+    1
+   ],
+   "sha256": [
+    "15ce6dc8c971bdd87f00b8d2a0789347abba1ac9a4dcd7e89fa15d8b3228f603",
+    "868cb2297a7f4e32b8979bb0e54362dbef6cb136c79d6932be5d9c2973f9cc03"
+   ],
+   "stderr": [
+    "on-legacy-do.inox:5:20: parse error: exception handlers do not use 'Do'; start the handler body on the next line\n",
+    "on-legacy-do.inox:5:20: parse error: expected line break after conditional header\n"
+   ]
+  }
+ }
+}
